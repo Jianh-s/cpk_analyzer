@@ -1,8 +1,18 @@
-# 固定段落名白名单（按报告里的实际段落名）
+# 固定段落名白名单（补齐 V3 报告所有段落）
 sections:
+  - "FreqErr Calibration"
   - "Tx Calibration"
-  - "TxVerify11b"
   - "TxVerify"
+  - "TxVerify11b"
+  - "TxVerify BR"
+  - "TxVerify EDR"
+  - "TxVerify BLE 1M/2M"
+  - "TxVerify BLE 125K"
+  - "TxVerify BLE 500K"
+  - "TxVerifyZigbee"
+  - "RxVerify"
+  - "RxVerify BT PER"
+  - "RxVerifyZigbee"
 
 # CPK 判定阈值
 cpk_thresholds:
@@ -10,14 +20,14 @@ cpk_thresholds:
   qualified: 1.33
   marginal: 1.00
 
-# 最小样本数（不足则不出 CPK，标"样本不足"）
+# 最小样本数
 min_samples: 10
 
-# 0~0 这类规格是否跳过（校准段 Power）
+# 跳过 0~0 规格
 skip_zero_limit: true
 
-# 是否按 DUT_SN 去重（同一 DUT 重复测只保留最后一份）
-dedup_by_dut: true
+# 关键修改：关掉 DUT 去重（DUT_SN 为空时会误删）
+dedup_by_dut: false
 
 # CPK 分组维度
 group_keys:
@@ -26,4 +36,3 @@ group_keys:
   - DataRate
   - PacketFormat
   - item
-  # - TESTER_SN   # 如需按 Tester 分组，取消注释
